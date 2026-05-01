@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+    <meta>
+        <filters directoryPatterns="" filePatterns="\Qcrit-ed.xpr\E" positiveFilePatterns="" showHiddenFiles="false"/>
+        <options/>
+    </meta>
+    <projectTree name="crit-ed.xpr">
+        <folder path="file:/C:/Users/Administrator/Dropbox/web%20-%20evagriusponticus.net/tan/"/>
+        <folder path="."/>
+    </projectTree>
+</project>
