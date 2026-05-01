@@ -809,12 +809,12 @@
 
                     <p>Editors consult many types of documents and publications in the process of
                         creating critical editions: manuscripts, incunabula, modern editions,
-                        monographs, articles, notes, correspondence, etc. Some of these types (i.e.,
-                        manuscripts and incunables) are commonly referred to as “witnesses,” since
-                        they stand in close relationship to a certain version of the text. The term
-                        “witness” cannot be applied to the other types, since they do not cleave to
-                        one exemplar, but rather reflect a broad range of sources (including
-                        scholarly conjecture).</p>
+                        monographs, articles, notes, correspondence, etc. Some of these types,
+                        commonly referred to as “witnesses,” stand in close relationship to early
+                        versions of the text (exemplars, e.g., manuscripts and incunables). Other
+                        types, which do not cleave to early exemplar, but rather reflect a broad
+                        range of sources (including conjecture, scholarly or otherwise), should not
+                        be described as “witnesses” but rather “sources”.</p>
 
                     <p>This issue is raised here because the model for LDLT editions requires
                         precision in the use of the terms “witness” and “source,” particularly with
@@ -5937,7 +5937,7 @@
                     <elementSpec ident="div" mode="change" module="textstructure">
                         <!-- The following constraint bans most nested divs, which is problematic for
                         the LDLT. -->
-                        <constraintSpec scheme="isoschematron" ident="div" mode="delete"/>
+                        <constraintSpec scheme="isoschematron" ident="div" mode="delete" xml:lang="eng"/>
                         <attList>
                             <attDef ident="type" mode="replace" usage="req">
                                 <valList type="closed">
@@ -5990,7 +5990,7 @@
 
                     <elementSpec ident="ex" module="transcr" mode="change">
                         <!-- testing for <ex> outside of <expan> -->
-                        <constraintSpec scheme="schematron" ident="ex">
+                        <constraintSpec scheme="schematron" ident="ex" xml:lang="eng">
                             <constraint>
                                 <sch:rule context="tei:ex">
                                     <sch:report test="not(ancestor::tei:expan)">ex should only
@@ -6004,7 +6004,7 @@
 
                     <elementSpec ident="expan" module="transcr" mode="change">
                         <!-- testing for <expan> with no descendant <ex> -->
-                        <constraintSpec scheme="schematron" ident="expan">
+                        <constraintSpec scheme="schematron" ident="expan" xml:lang="eng">
                             <constraint>
                                 <sch:rule context="tei:expan">
                                     <sch:report test="not(descendant::tei:ex)">expan should contain
@@ -6016,7 +6016,7 @@
 
                     <elementSpec ident="gap" module="core" mode="change">
                         <!-- testing for <gap> with both quantity/extent, no unit, or contained in supplied -->
-                      <constraintSpec ident="gap" scheme="schematron" mode="replace">
+                      <constraintSpec ident="gap" scheme="schematron" mode="replace" xml:lang="eng">
                         <constraint>
                           <sch:rule context="tei:gap">
                             <sch:report test="@quantity and @extent">gap may have @quantity (a
@@ -6155,7 +6155,7 @@
                     </elementSpec>
 
                     <elementSpec ident="l" mode="change" module="core">
-                        <constraintSpec ident="l-app" scheme="schematron">
+                        <constraintSpec ident="l-app" scheme="schematron" xml:lang="eng">
                             <constraint>
                                 <sch:rule context="tei:l[tei:app]">
                                     <sch:report
@@ -6287,7 +6287,7 @@
 
                     <elementSpec ident="space" module="transcr" mode="change">
                         <!-- testing for <space> with both quantity/extent or no unit -->
-                        <constraintSpec ident="space" scheme="schematron">
+                        <constraintSpec ident="space" scheme="schematron" xml:lang="eng">
                             <constraint>
                                 <sch:rule context="tei:space">
                                     <sch:report test="@quantity and @extent">space may have
@@ -6413,7 +6413,7 @@
                     </classSpec>
 
                     <classSpec ident="att.global.source" type="atts" mode="change">
-                        <constraintSpec ident="crited.sourced" scheme="schematron">
+                        <constraintSpec ident="crited.sourced" scheme="schematron" xml:lang="eng">
                             <constraint>
                                 <sch:rule context="tei:*[@source]">
                                     <sch:report
@@ -6427,7 +6427,7 @@
                     </classSpec>
 
                     <classSpec ident="att.witnessed" type="atts" mode="change">
-                        <constraintSpec ident="crited.witnessed" scheme="schematron">
+                        <constraintSpec ident="crited.witnessed" scheme="schematron" xml:lang="eng">
                             <constraint>
                                 <sch:rule context="tei:*[@wit]">
                                     <sch:report
